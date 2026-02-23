@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ORANGE Hyperlocal Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">ORANGE MINI APPS</p>
+      <h1>Dashboard Hyperlocal</h1>
+      <p class="lead">Vue unifiee des initiatives energie, recyclage et engagement citoyen de quartier.</p>
+      <div class="hero-row">
+        <small id="updated-at">Derniere actualisation: --</small>
+        <button id="refresh-btn" type="button">Actualiser</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Indicateurs globaux">
+      <article class="kpi-card">
+        <h2 id="kpi-apps">0</h2>
+        <p>apps actives</p>
+      </article>
+      <article class="kpi-card">
+        <h2 id="kpi-transactions">0</h2>
+        <p>transactions totales</p>
+      </article>
+      <article class="kpi-card">
+        <h2 id="kpi-kwh">0</h2>
+        <p>kWh echanges</p>
+      </article>
+      <article class="kpi-card">
+        <h2 id="kpi-kg">0</h2>
+        <p>kg recycles</p>
+      </article>
+      <article class="kpi-card">
+        <h2 id="kpi-alerts">0</h2>
+        <p>alertes actives</p>
+      </article>
+      <article class="kpi-card">
+        <h2 id="kpi-votes">0</h2>
+        <p>votes citoyens</p>
+      </article>
+    </section>
+
+    <section id="empty-state" class="notice hidden">
+      Les donnees locales sont vides pour l'instant. Ouvre chaque mini app et fais au moins une action, puis reviens ici.
+    </section>
+
+    <section class="apps-grid" aria-label="Mini apps">
+      <article class="app-card">
+        <div class="card-head">
+          <h2>Mn Dar L Dar</h2>
+          <a href="mn-dar-l-dar.html">Ouvrir</a>
+        </div>
+        <p class="card-lead">Echange d'energie solaire P2P entre voisins.</p>
+        <ul class="stats">
+          <li><span>Foyers</span><strong id="m-households">0</strong></li>
+          <li><span>Offres actives</span><strong id="m-offers">0</strong></li>
+          <li><span>Transactions</span><strong id="m-transactions">0</strong></li>
+          <li><span>Valeur</span><strong id="m-value">0.00 MAD</strong></li>
+        </ul>
+      </article>
+
+      <article class="app-card">
+        <div class="card-head">
+          <h2>Nqii L Houma</h2>
+          <a href="mini-app-recyclage/index.html">Ouvrir</a>
+        </div>
+        <p class="card-lead">Recyclage hyperlocal et matching de collecte.</p>
+        <ul class="stats">
+          <li><span>Participants</span><strong id="n-members">0</strong></li>
+          <li><span>Lots actifs</span><strong id="n-lots">0</strong></li>
+          <li><span>Transactions</span><strong id="n-transactions">0</strong></li>
+          <li><span>Valeur</span><strong id="n-value">0.00 MAD</strong></li>
+        </ul>
+      </article>
+
+      <article class="app-card">
+        <div class="card-head">
+          <h2>Weld Lblad</h2>
+          <a href="mini-app-weld-lblad/index.html">Ouvrir</a>
+        </div>
+        <p class="card-lead">Vie de quartier, alertes et vote citoyen.</p>
+        <ul class="stats">
+          <li><span>Residents</span><strong id="w-residents">0</strong></li>
+          <li><span>Evenements</span><strong id="w-events">0</strong></li>
+          <li><span>Alertes actives</span><strong id="w-alerts">0</strong></li>
+          <li><span>Votes</span><strong id="w-votes">0</strong></li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

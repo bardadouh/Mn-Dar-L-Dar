@@ -1,38 +1,37 @@
-﻿# Mn Dar L Dar
+# ORANGE Mini Apps
 
+## Dashboard central
+Vue unifiee des 3 mini apps.
+
+### Lancer
+1. Ouvrir `index.html` dans un navigateur (redirige vers le dashboard).
+2. Cliquer sur `Actualiser` apres utilisation des mini apps.
+
+## 1) Mn Dar L Dar
 Mini application web (MVP) pour l'echange d'energie solaire de pair a pair entre voisins.
 
-## Objectif
-Permettre a des foyers equipes en panneaux solaires de:
-- publier leur surplus (kWh)
-- acheter l'energie disponible chez les voisins
-- executer des transactions locales au meilleur prix
+### Lancer
+1. Ouvrir `mn-dar-l-dar.html` dans un navigateur.
+2. Utiliser les formulaires pour simuler le micro-marche d'energie.
 
-## Fonctionnalites de la V1
-- Ajout de foyers (nom, quartier, production, consommation)
-- Publication d'offres de surplus (kWh + prix)
-- Achat intelligent (matching automatique selon prix max)
-- Historique des transactions
-- KPI: kWh echanges, valeur totale, prix moyen, CO2 evite (estimation)
-- Sauvegarde locale dans `localStorage`
+## 2) Nqii L Houma
+Mini application web de recyclage local de pair a pair.
 
-## Lancer le projet
-Aucune installation necessaire.
-1. Ouvrir `index.html` dans un navigateur.
-2. Utiliser les formulaires pour simuler le micro-marche.
+### Lancer
+1. Ouvrir `mini-app-recyclage/index.html` dans un navigateur.
+2. Publier des lots puis lancer le matching de collecte.
 
-## Pourquoi ce projet est aligne avec Orange + Maroc
-- Digitalisation citoyenne: plateforme locale simple et transparente
-- Energie renouvelable: valorise le surplus solaire domestique
-- Potentiel infra Orange: extension naturelle vers API securisee, cloud local, et traitement quasi temps reel via 5G
+## 3) Weld Lblad
+Mini application sociale de quartier: evenements, alertes temps reel et votes citoyens.
 
-## Prochaine etape conseillee (V2)
-- Backend API (Node.js + PostgreSQL)
-- Authentification forte (OTP/SIM/eID)
-- Ledger de transactions signees
-- Role administrateur (moderation, plafond tarifaire, audit)
-- Integration paiement/wallet
-- Tableau de bord municipal / quartier
+### Lancer
+1. Ouvrir `mini-app-weld-lblad/index.html` dans un navigateur.
+2. Ajouter des residents puis organiser evenements, alertes et initiatives.
+
+## Pourquoi ces projets sont alignes Orange + Maroc
+- Transformation digitale locale et citoyenne
+- Impact durable: energie renouvelable + economie circulaire + engagement communautaire
+- Potentiel d'extension vers API securisees, cloud local, services municipaux et traitement quasi temps reel via 4G/5G
 
 ## Note
-Ce MVP est une preuve de concept technique. Une mise en production reelle doit respecter le cadre reglementaire energetique local.
+Ces mini apps sont des POC techniques. Une mise en production reelle doit respecter le cadre reglementaire local.

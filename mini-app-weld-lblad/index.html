@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weld Lblad - Champion Communautaire Hyperlocal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <p class="eyebrow">Weld Lblad</p>
+      <h1>Champion communautaire hyperlocal</h1>
+      <p class="lead">Organiser des evenements de quartier, partager des alertes en temps reel et voter sur des initiatives locales.</p>
+    </header>
+
+    <section class="kpi-grid" aria-label="Indicateurs quartier">
+      <article class="kpi-card">
+        <h2 id="kpi-residents">0</h2>
+        <p>residents actifs</p>
+      </article>
+      <article class="kpi-card">
+        <h2 id="kpi-events">0</h2>
+        <p>evenements a venir</p>
+      </article>
+      <article class="kpi-card">
+        <h2 id="kpi-alerts">0</h2>
+        <p>alertes actives</p>
+      </article>
+      <article class="kpi-card">
+        <h2 id="kpi-votes">0</h2>
+        <p>votes citoyens</p>
+      </article>
+    </section>
+
+    <section class="grid-3">
+      <article class="panel">
+        <h2>1) Ajouter un resident</h2>
+        <form id="resident-form" class="stack">
+          <label>
+            Nom
+            <input name="name" type="text" required placeholder="Ex: Youssef Ait Taleb" />
+          </label>
+          <label>
+            Zone
+            <input name="zone" type="text" required placeholder="Ex: Bloc A / Rue 12" />
+          </label>
+          <button type="submit">Ajouter</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <h2>2) Organiser un evenement</h2>
+        <form id="event-form" class="stack">
+          <label>
+            Organisateur
+            <select name="hostId" id="event-host" required></select>
+          </label>
+          <label>
+            Titre
+            <input name="title" type="text" required placeholder="Iftar de quartier" />
+          </label>
+          <label>
+            Lieu
+            <input name="location" type="text" required placeholder="Place centrale" />
+          </label>
+          <label>
+            Date et heure
+            <input name="startsAt" type="datetime-local" required />
+          </label>
+          <label>
+            Capacite
+            <input name="capacity" type="number" min="2" step="1" required />
+          </label>
+          <button type="submit">Publier evenement</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <h2>3) Alerte en temps reel</h2>
+        <form id="alert-form" class="stack">
+          <label>
+            Auteur
+            <select name="authorId" id="alert-author" required></select>
+          </label>
+          <label>
+            Type
+            <select name="category" required>
+              <option>Trafic</option>
+              <option>Panne courant</option>
+              <option>Panne eau</option>
+              <option>Securite</option>
+            </select>
+          </label>
+          <label>
+            Priorite
+            <select name="severity" required>
+              <option value="low">Basse</option>
+              <option value="medium">Moyenne</option>
+              <option value="high">Haute</option>
+            </select>
+          </label>
+          <label>
+            Message
+            <input name="message" type="text" required placeholder="Rue 9 bloquee pendant 30 min" />
+          </label>
+          <button type="submit">Publier alerte</button>
+        </form>
+      </article>
+    </section>
+
+    <section class="grid-2">
+      <article class="panel span-2">
+        <div class="panel-head">
+          <h2>Evenements de quartier</h2>
+          <button id="demo-btn" class="ghost" type="button">Generer demo</button>
+        </div>
+
+        <form id="rsvp-form" class="inline-form">
+          <label>
+            Resident
+            <select name="residentId" id="rsvp-resident" required></select>
+          </label>
+          <label>
+            Evenement
+            <select name="eventId" id="rsvp-event" required></select>
+          </label>
+          <button type="submit">Participer</button>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Titre</th>
+                <th>Lieu</th>
+                <th>Date</th>
+                <th>Organisateur</th>
+                <th>Participants</th>
+              </tr>
+            </thead>
+            <tbody id="events-body"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h2>Initiatives citoyennes</h2>
+        <form id="initiative-form" class="stack slim">
+          <label>
+            Proposee par
+            <select name="authorId" id="initiative-author" required></select>
+          </label>
+          <label>
+            Initiative
+            <input name="title" type="text" required placeholder="Reparer lampadaire Rue 5" />
+          </label>
+          <label>
+            Detail
+            <input name="description" type="text" required placeholder="Budget communal a valider" />
+          </label>
+          <button type="submit">Creer initiative</button>
+        </form>
+
+        <form id="vote-form" class="stack slim">
+          <label>
+            Votant
+            <select name="residentId" id="vote-resident" required></select>
+          </label>
+          <label>
+            Initiative
+            <select name="initiativeId" id="vote-initiative" required></select>
+          </label>
+          <label>
+            Vote
+            <select name="choice" required>
+              <option value="yes">Oui</option>
+              <option value="no">Non</option>
+            </select>
+          </label>
+          <button type="submit">Voter</button>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Initiative</th>
+                <th>Oui</th>
+                <th>Non</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="initiatives-body"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h2>Alertes locales</h2>
+        <div id="alerts-board" class="alerts-board"></div>
+      </article>
+
+      <article class="panel span-2">
+        <h2>Residents</h2>
+        <ul id="residents-list" class="residents-list"></ul>
+      </article>
+
+      <article class="panel span-2">
+        <h2>Activite recente</h2>
+        <ul id="activity-list" class="activity-list"></ul>
+      </article>
+    </section>
+  </main>
+
+  <template id="toast-template"><div class="toast"></div></template>
+  <script src="app.js"></script>
+</body>
+</html>

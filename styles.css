@@ -166,6 +166,7 @@ button.ghost {
   gap: 0.5rem;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   margin-bottom: 0.8rem;
 }
 
@@ -240,5 +241,53 @@ th {
 
   .span-2 {
     grid-column: span 1;
+  }
+}
+
+@media (max-width: 740px) {
+  .app-shell {
+    width: min(1120px, 96vw);
+    margin: 1rem auto 2rem;
+  }
+
+  .hero {
+    padding: 1.15rem;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .panel-head button {
+    width: 100%;
+  }
+
+  table {
+    min-width: 0;
+  }
+
+  th,
+  td {
+    white-space: normal;
+    word-break: break-word;
+  }
+}
+
+@media (max-width: 520px) {
+  input,
+  select,
+  button {
+    width: 100%;
+  }
+
+  .toast {
+    right: 0.75rem;
+    left: 0.75rem;
+    max-width: none;
   }
 }
